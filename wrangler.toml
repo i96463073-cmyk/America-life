@@ -1,0 +1,31 @@
+# QuantEdge AI — Cloudflare Worker hosting + Pesapal payments
+# 1) Build the frontend first:  npm run build
+# 2) Create KV namespace:       npx wrangler kv namespace create GE_KV
+#    → paste the printed id below
+# 3) Add secrets (NEVER commit real ones):
+#    npx wrangler secret put PESAPAL_CONSUMER_KEY
+#    npx wrangler secret put PESAPAL_CONSUMER_SECRET
+# 4) Deploy:                    npx wrangler deploy
+name = "quantedge-ai"
+main = "src/worker/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+# Optional plain vars (safe to commit — NO secrets here)
+[vars]
+PESAPAL_ENVIRONMENT = "sandbox"   # change to "live" when verified
+CURRENCY = "KES"
+PRICE_PREMIUM = "1500"
+PRICE_ELITE = "3000"
+
+# Secrets (add with `wrangler secret put`, not here):
+#   PESAPAL_CONSUMER_KEY     - from Pesapal dashboard (Settings → API credentials)
+#   PESAPAL_CONSUMER_SECRET
+#   PESAPAL_IPN_ID           - shown after you register the IPN (see README)
